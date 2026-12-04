@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: it-plezique-portfolio
+    runtime: static
+    branch: main
+    staticPublishPath: "."
