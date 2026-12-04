@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape the Lab — Capstone Project - Plezique</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('plezique-theme');
+                document.documentElement.setAttribute('data-theme', savedTheme === 'light' ? 'light' : 'dark');
+                if (localStorage.getItem('plezique-sidebar-collapsed') === 'true') {
+                    document.documentElement.classList.add('sidebar-is-collapsed');
+                }
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+    <!-- Mobile Floating Topbar (< 992px) -->
+    <div class="mobile-topbar d-lg-none">
+        <div class="mobile-topbar-pill">
+            <a class="mobile-logo-link" href="index.html#home">
+                <img src="images/logo.png" alt="Plezique" class="mobile-logo-image">
+            </a>
+            <div class="mobile-topbar-actions">
+                <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Toggle dark or light mode" title="Toggle Dark / Light Mode">
+                    <span class="ios-switch-track">
+                        <span class="ios-switch-thumb">
+                            <i class="fas fa-sun theme-icon-sun"></i>
+                            <i class="fas fa-moon theme-icon-moon"></i>
+                        </span>
+                    </span>
+                </button>
+                <button type="button" class="mobile-menu-btn" id="mobileSidebarToggle" aria-label="Open navigation sidebar" aria-controls="sidebarNav" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-backdrop d-lg-none" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Floating Collapsible Liquid Glass Sidebar -->
+    <aside class="sidebar-nav" id="sidebarNav" aria-label="Primary Navigation">
+        <button type="button" class="sidebar-collapse-btn d-none d-lg-flex" id="sidebarCollapseBtn" aria-label="Collapse navigation sidebar" aria-expanded="true" title="Collapse sidebar">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="sidebar-top">
+            <div class="sidebar-time" id="sidebarLocalTime">
+                <span class="sidebar-time-value">--:-- --</span> in the Philippines
+            </div>
+            <a class="sidebar-brand" href="index.html#home" title="Plezique">
+                <img src="images/logo.png" alt="Plezique" class="sidebar-logo-full">
+                <span class="sidebar-logo-mark" aria-hidden="true">p</span>
+            </a>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="sidebar-avatar-wrap">
+                <img src="images/avatar.png" alt="Enrick Guiller Relos" class="sidebar-avatar">
+                <span class="sidebar-verified-badge" title="BSIT Student &amp; Graphic Designer" aria-hidden="true">
+                    <i class="fas fa-check"></i>
+                </span>
+            </div>
+            <div class="sidebar-profile-meta">
+                <div class="sidebar-profile-name">Enrick Guiller Relos</div>
+                <div class="sidebar-profile-role">BSIT Student &amp; Designer</div>
+            </div>
+            <div class="sidebar-socials" aria-label="Social Links">
+                <a href="https://github.com/plezique" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" title="GitHub" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/enrick-relos-b5b3a4340/" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" title="LinkedIn" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://instagram.com/plezique" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" title="Instagram" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://facebook.com/plezique" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" title="Facebook" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://wa.me/639158737655" target="_blank" rel="noopener noreferrer" class="sidebar-social-link" title="WhatsApp" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+
+        <nav class="sidebar-scroll-area" aria-label="Sidebar Sections">
+            <div class="sidebar-group">
+                <div class="sidebar-group-label">Menu</div>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a class="sidebar-link" href="index.html#home" data-tooltip="Home">
+                            <i class="fas fa-house sidebar-link-icon"></i>
+                            <span class="sidebar-link-text">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar-link" href="index.html#about" data-tooltip="About">
+                            <i class="fas fa-user sidebar-link-icon"></i>
+                            <span class="sidebar-link-text">About</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar-link" href="index.html#skills" data-tooltip="Tech Stack">
+                            <i class="fas fa-code sidebar-link-icon"></i>
+                            <span class="sidebar-link-text">Tech Stack</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar-link" href="index.html#services" data-tooltip="Services">
+                            <i class="fas fa-layer-group sidebar-link-icon"></i>
+                            <span class="sidebar-link-text">Services</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group">
+                <div class="sidebar-group-label">Discover</div>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a class="sidebar-link active" href="index.html#it-projects" data-tooltip="Projects">
+                            <i class="fas fa-folder-open sidebar-link-icon"></i>
+                            <span class="sidebar-link-text">Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar-link" href="index.html#certificates" data-tooltip="Credentials">
+                            <i class="fas fa-certificate sidebar-link-icon"></i>
+                            <span class="sidebar-link-text">Credentials</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar-link" href="index.html#portfolio" data-tooltip="Gallery">
+                            <i class="fas fa-palette sidebar-link-icon"></i>
+                            <span class="sidebar-link-text">Gallery</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-group-label">General</div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a class="sidebar-link" href="index.html#contact" data-tooltip="Contact">
+                        <i class="fas fa-envelope sidebar-link-icon"></i>
+                        <span class="sidebar-link-text">Contact</span>
+                    </a>
+                </li>
+                <li>
+                    <button type="button" class="sidebar-link sidebar-theme-row" id="themeToggleDesktop" data-tooltip="Toggle Theme" aria-label="Toggle dark or light mode" title="Switch Dark / Light Mode">
+                        <span class="d-inline-flex align-items-center gap-2" style="min-width: 0; flex: 1 1 auto;">
+                            <i class="fas fa-moon sidebar-link-icon sidebar-theme-icon-moon"></i>
+                            <i class="fas fa-sun sidebar-link-icon sidebar-theme-icon-sun"></i>
+                            <span class="sidebar-link-text theme-toggle-label">Dark mode</span>
+                        </span>
+                        <span class="ios-switch-track" aria-hidden="true">
+                            <span class="ios-switch-thumb">
+                                <i class="fas fa-sun theme-icon-sun"></i>
+                                <i class="fas fa-moon theme-icon-moon"></i>
+                            </span>
+                        </span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <section class="portfolio-detail-section">
+        <div class="container">
+            <a href="index.html#it-projects" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to IT &amp; Tech Projects</span>
+            </a>
+
+            <div class="project-info">
+                <div class="project-category-tag">Undergraduate Capstone • Android Educational Game</div>
+                <h1 class="project-title">Escape the Lab</h1>
+                <p class="project-description">
+                    An Android-based hidden-object educational game for General Chemistry built as my undergraduate capstone at Bicol University Polangui with my co-researcher—putting STEM students into an offline virtual laboratory to explore, study, and solve their way out of each module.
+                </p>
+
+                <div class="project-metadata">
+                    <div class="metadata-item">
+                        <span class="metadata-label">Institution &amp; Partner</span>
+                        <span class="metadata-value">Bicol University Polangui • Marcial O. Rañola Memorial School</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Methodology</span>
+                        <span class="metadata-value">Rapid Application Development (RAD)</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">ISO/IEC 25010:2023 Rating</span>
+                        <span class="metadata-value">4.83 Weighted Mean (Strongly Agree)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Showcase -->
+            <div class="visual-showcase">
+                <div class="showcase-image-container">
+                    <img src="images/IT-PROJECTS/capstone/Screenshot 2026-10-20 222114.png" alt="Escape the Lab — Title Screen" class="showcase-image">
+                </div>
+            </div>
+
+            <div class="project-details">
+                <div class="detail-section">
+                    <h2 class="detail-heading">Project Overview</h2>
+                    <p class="detail-text">
+                        Many STEM students in rural and underfunded schools have little or no access to a working chemistry laboratory, so Escape the Lab brings them into a virtual one. Players search cluttered laboratory scenes for hidden objects, read a collectible in-game notebook, pass a chemistry quiz, and enter an element-symbol door code to escape each room. The game covers three core General Chemistry topics: <strong>Matter and Its Properties</strong>, <strong>Measurements</strong>, and <strong>Atoms, Molecules, and Ions</strong>. It runs fully offline once installed and is designed to supplement classroom instruction.
+                    </p>
+                    <p class="detail-text mt-3">
+                        Built using <strong>Rapid Application Development (RAD)</strong> in collaboration with the General Chemistry teacher at <strong>Marcial O. Rañola Memorial School</strong>, the application was evaluated by <strong>20 Senior High School faculty</strong> against <strong>ISO/IEC 25010:2023</strong> for Functional Suitability and Interaction Capability—earning an overall weighted mean of <strong>4.83</strong>, interpreted as <strong>Strongly Agree</strong>.
+                    </p>
+                </div>
+
+                <div class="detail-section">
+                    <h2 class="detail-heading">Key Features</h2>
+                    <ul class="detail-list">
+                        <li><i class="fas fa-magnifying-glass"></i><span><strong>Hidden Object Scenes:</strong> Cluttered laboratory scenes where players locate chemistry-related items from an on-screen list, complete with a hint button, score counter, and timer.</span></li>
+                        <li><i class="fas fa-flask"></i><span><strong>Laboratory Exploration:</strong> Explorable lab rooms featuring interactable hotspots, an inventory system for collected items, and a locked exit door in each room.</span></li>
+                        <li><i class="fas fa-book-open"></i><span><strong>In-Game Notebook:</strong> A chapter-based collectible notebook containing story text and learning guidance for each topic, with page-turning controls and a magnifier for closer reading.</span></li>
+                        <li><i class="fas fa-desktop"></i><span><strong>Computer Quiz &amp; Door Code:</strong> A multiple-choice chemistry quiz that must be passed to unlock the door code—entered via element-symbol buttons to open the next room.</span></li>
+                        <li><i class="fas fa-trophy"></i><span><strong>Progress &amp; Replayability:</strong> Six save slots, a first-time tutorial, a leaderboard tracking scores and completion times, and a completion summary showing rank, escape time, and final score.</span></li>
+                        <li><i class="fas fa-mobile-screen"></i><span><strong>Offline &amp; Accessible:</strong> Runs without internet on Android 8.0 (Oreo) and up, with independently adjustable music, sound effects, and ambience controls.</span></li>
+                    </ul>
+                </div>
+
+                <div class="detail-section" id="screenshots">
+                    <h2 class="detail-heading">Technologies Used</h2>
+                    <ul class="detail-list mb-4">
+                        <li><i class="fas fa-gamepad"></i><span><strong>Engine &amp; Language:</strong> Unity (2D) and C#</span></li>
+                        <li><i class="fas fa-code"></i><span><strong>Code Editors:</strong> Visual Studio Code and Cursor</span></li>
+                        <li><i class="fas fa-palette"></i><span><strong>Graphics &amp; Art:</strong> Hand-drawn laboratory backgrounds, UI elements, and apparatus art crafted in Krita</span></li>
+                        <li><i class="fab fa-android"></i><span><strong>Target Platform:</strong> Android 8.0 (Oreo) or higher (100% offline capable)</span></li>
+                    </ul>
+                    <div class="tools-list mb-5">
+                        <span class="tool-tag">Unity (2D)</span>
+                        <span class="tool-tag">C#</span>
+                        <span class="tool-tag">Krita</span>
+                        <span class="tool-tag">Android 8.0+</span>
+                        <span class="tool-tag">Visual Studio Code</span>
+                        <span class="tool-tag">Cursor</span>
+                        <span class="tool-tag">RAD Methodology</span>
+                        <span class="tool-tag">ISO/IEC 25010:2023</span>
+                    </div>
+
+                    <h2 class="detail-heading">Game Screenshots</h2>
+                    <div class="work-gallery mb-5">
+                        <div class="work-gallery-item">
+                            <img src="images/IT-PROJECTS/capstone/Screenshot 2026-10-20 222114.png" alt="Escape the Lab — Main Title Menu">
+                        </div>
+                        <div class="work-gallery-item">
+                            <img src="images/IT-PROJECTS/capstone/Screenshot 2026-10-20 222220.png" alt="Virtual Chemistry Lab Room Exploration">
+                        </div>
+                        <div class="work-gallery-item">
+                            <img src="images/IT-PROJECTS/capstone/Screenshot 2026-10-20 222240.png" alt="Hidden Object Laboratory Scene &amp; Hint Tool">
+                        </div>
+                        <div class="work-gallery-item">
+                            <img src="images/IT-PROJECTS/capstone/Screenshot 2026-10-20 223200.png" alt="In-Game Collectible Notebook &amp; Magnifier">
+                        </div>
+                        <div class="work-gallery-item">
+                            <img src="images/IT-PROJECTS/capstone/Screenshot 2026-10-20 222346.png" alt="Computer Chemistry Quiz Terminal">
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3" id="links">
+                        <a href="index.html#it-projects" class="btn-primary-custom">
+                            <i class="fas fa-arrow-left me-2"></i>Back to All IT Projects
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Lightbox -->
+    <div class="gallery-lightbox" id="galleryLightbox">
+        <div class="gallery-lightbox-header">
+            <div class="gallery-lightbox-controls">
+                <button class="gallery-lightbox-control-btn" id="galleryZoom" title="Zoom">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="gallery-lightbox-control-btn" id="galleryFullscreen" title="Fullscreen">
+                    <i class="fas fa-expand"></i>
+                </button>
+                <button class="gallery-lightbox-close" id="galleryClose" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="gallery-lightbox-main">
+            <button class="gallery-lightbox-nav-arrow prev" id="galleryPrev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="gallery-lightbox-image-container">
+                <img src="" alt="Gallery Image" class="gallery-lightbox-main-image" id="galleryMainImage">
+            </div>
+            <button class="gallery-lightbox-nav-arrow next" id="galleryNext">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="gallery-lightbox-thumbnails" id="galleryThumbnails"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
